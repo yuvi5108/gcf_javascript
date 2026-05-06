@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <h1 id="title">Dynamic Theme Cards</h1>
+    <button id="btn">Generate Card</button>
+    <div id="container"></div>
+    <script>
+        "use strict";
+
+        /*
+        select elements
+        */
+
+        let btn = document.getElementById("btn");
+        let container = document.getElementById("container");
+
+        /*
+        basic page style using js
+        */
+
+        document.body.style.fontFamily = "Arial"
+        document.body.style.textAlign = "center"
+        document.body.style.backgroundColor = "#f2f2f2"
+
+        title.style.color = "blue"
+
+        /*
+        event listener for button
+        */
+       btn.addEventListener("click", function(){
+        /*
+        create card div
+        */
+       
+    let card = document.createElement("div");
+    card.style.width = "200px";
+    card.style.padding = "15px";    
+    card.style.margin = "10px";
+    card.style.display = "inline-block";
+    card.style.borderRadius = "10px";
+    card.style.backgroundColor = getRandomColor();
+
+
+    let img = document.createElement("img");
+
+    img.setAttribute("src", "https://via.placeholder.com/150");
+    img.setAttribute("alt", "profit");
+
+    img.style.width = "100%";
+    img.style.borderRadius = "10px";
+
+    /*
+    create text element
+    */
+
+    let text = document.createElement("p");
+    text.textContent = "Dynamic card"
+
+    /*
+    append elements
+    */
+
+    card.appendChild(img);
+    card.appendChild(text);
+    container.appendChild(card);
+
+    /*
+    add event to card
+    */
+
+    card.addEventListener("click", function(){
+        card.style.backgroundColor = getRandomColor();
+    })
+})
+
+/*
+random color function
+*/
+
+function getRandomColor(){
+
+    let chars = "0123456789ABCDEF";
+    let color = "#";
+
+    for (let i = 0; i < 6; i++){
+        let randomIndex = Math.floor(Math.random() * 16);
+        color += chars[randomIndex];
+    }
+
+    return color;
+}
+    </script>
+
+</body>
+</html>
